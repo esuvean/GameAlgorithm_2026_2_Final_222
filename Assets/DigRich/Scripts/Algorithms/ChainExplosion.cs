@@ -51,6 +51,18 @@ namespace DigRich
         }
 
         /// <summary>
+        /// 메인 갱도용: 노드가 하나(0번)인 그래프.
+        /// 폭발 한 번이 "아래 blastSize칸"을 큐에 넣고, 그중 TNT가 또 있으면 연쇄됩니다.
+        /// </summary>
+        public void InitializeShaft(int blastSize)
+        {
+            graph.Clear();
+            blastQueue.Clear();
+            explodedTnt.Clear();
+            graph.Add(0, new int[blastSize]);   // 0번 노드 → 0번 노드 × blastSize (맨 위 블록을 blastSize번 부숨)
+        }
+
+        /// <summary>
         /// columnId 열에서 TNT(고유 키 tntKey)가 터졌습니다.
         /// 이미 터진 TNT면 false, 처음이면 이웃 열들을 폭발 대기 큐에 넣고 true.
         /// </summary>

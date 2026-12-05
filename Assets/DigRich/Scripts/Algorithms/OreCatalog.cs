@@ -10,7 +10,8 @@ namespace DigRich
         Stone,  // 돌: 캐면 바로 돈
         Ore,    // 광석: 광차(Queue)에 실려 창고로
         Gem,    // 보석: 보석함으로
-        Tnt     // 폭약: 캐면 연쇄 폭발
+        Tnt,    // 폭약: 캐면 연쇄 폭발
+        Chest   // 보물상자: 랜덤 보상
     }
 
     /// <summary>광물 한 종류의 정보 (3강 ParcelProductInfo 역할)</summary>
@@ -48,6 +49,8 @@ namespace DigRich
         public const int Dirt = 1;
         public const int Stone = 2;
         public const int DeepStone = 3;
+        public const int MagmaRock = 4;
+        public const int CoreRock = 5;
         public const int Coal = 10;
         public const int Copper = 11;
         public const int Iron = 12;
@@ -55,6 +58,7 @@ namespace DigRich
         public const int Gold = 14;
         public const int GemRock = 20;
         public const int Tnt = 30;
+        public const int Chest = 40;
 
         private readonly Dictionary<int, OreInfo> ores = new Dictionary<int, OreInfo>();      // ID → 정보
         private readonly Dictionary<string, int> nameToId = new Dictionary<string, int>();    // 이름 → ID
@@ -67,16 +71,19 @@ namespace DigRich
             nameToId.Clear();
 
             //        ID         이름        종류              가격  단단함 시작깊이 가중치  색
-            Register(new OreInfo(Dirt,      "흙",       BlockKind.Dirt,   1,    2,  1,  0, new Color32(132, 92, 58, 255)));
-            Register(new OreInfo(Stone,     "돌",       BlockKind.Stone,  3,    5,  8,  0, new Color32(118, 116, 122, 255)));
-            Register(new OreInfo(DeepStone, "심층암",   BlockKind.Stone,  8,   14, 35,  0, new Color32(70, 66, 84, 255)));
-            Register(new OreInfo(Coal,      "석탄",     BlockKind.Ore,   12,    4,  2, 30, new Color32(34, 34, 38, 255)));
-            Register(new OreInfo(Copper,    "구리",     BlockKind.Ore,   30,    7,  6, 24, new Color32(214, 118, 62, 255)));
-            Register(new OreInfo(Iron,      "철",       BlockKind.Ore,   70,   12, 14, 18, new Color32(206, 186, 172, 255)));
-            Register(new OreInfo(Silver,    "은",       BlockKind.Ore,  180,   20, 26, 11, new Color32(220, 232, 244, 255)));
-            Register(new OreInfo(Gold,      "금",       BlockKind.Ore,  450,   30, 40,  8, new Color32(255, 204, 40, 255)));
-            Register(new OreInfo(GemRock,   "보석 원석", BlockKind.Gem,    0,   16, 18,  5, new Color32(200, 80, 220, 255)));
+            Register(new OreInfo(Dirt,      "흙",       BlockKind.Dirt,   2,    1,  1,  0, new Color32(132, 92, 58, 255)));
+            Register(new OreInfo(Stone,     "돌",       BlockKind.Stone,  4,    3,  8,  0, new Color32(118, 116, 122, 255)));
+            Register(new OreInfo(DeepStone, "심층암",   BlockKind.Stone, 10,    9, 35,  0, new Color32(70, 66, 84, 255)));
+            Register(new OreInfo(MagmaRock, "용암석",   BlockKind.Stone, 20,   16, 60,  0, new Color32(120, 44, 30, 255)));
+            Register(new OreInfo(CoreRock,  "핵석",     BlockKind.Stone, 40,   25, 100, 0, new Color32(60, 40, 90, 255)));
+            Register(new OreInfo(Coal,      "석탄",     BlockKind.Ore,   15,    3,  2, 30, new Color32(34, 34, 38, 255)));
+            Register(new OreInfo(Copper,    "구리",     BlockKind.Ore,   35,    5,  6, 24, new Color32(214, 118, 62, 255)));
+            Register(new OreInfo(Iron,      "철",       BlockKind.Ore,   80,    8, 14, 18, new Color32(206, 186, 172, 255)));
+            Register(new OreInfo(Silver,    "은",       BlockKind.Ore,  200,   12, 26, 11, new Color32(220, 232, 244, 255)));
+            Register(new OreInfo(Gold,      "금",       BlockKind.Ore,  500,   18, 40,  8, new Color32(255, 204, 40, 255)));
+            Register(new OreInfo(GemRock,   "보석 원석", BlockKind.Gem,    0,   10, 18,  5, new Color32(200, 80, 220, 255)));
             Register(new OreInfo(Tnt,       "TNT",      BlockKind.Tnt,    0,    1,  5,  4, new Color32(222, 40, 40, 255)));
+            Register(new OreInfo(Chest,     "보물상자", BlockKind.Chest,  0,    4,  3,  3, new Color32(150, 96, 40, 255)));
         }
 
         /// <summary>중복 Key는 false를 반환하고 새 광물만 등록합니다. (3강 TODO 05)</summary>
@@ -133,7 +140,9 @@ namespace DigRich
             // 2) 바탕 블록
             if (row < 8) return Dirt;
             if (row < 35) return Stone;
-            return DeepStone;
+            if (row < 60) return DeepStone;
+            if (row < 100) return MagmaRock;
+            return CoreRock;
         }
     }
 }
